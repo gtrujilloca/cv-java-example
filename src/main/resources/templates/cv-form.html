@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CV form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/form-style.css}">
+</head>
+<body>
+
+<h1>Create or Edit CV</h1>
+
+<form th:object="${cvData}" method="post" th:action="@{/generate-cv}">
+    <h2>Personal Details</h2>
+
+    <fieldset>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required th:field="*{personalDetails.firstName}">
+    </fieldset>
+
+    <fieldset>
+        <label for="lastName">Lastname:</label>
+        <input type="text" id="lastName" name="lastName" required th:field="*{personalDetails.lastName}">
+    </fieldset>
+
+    <fieldset>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required th:field="*{personalDetails.email}">
+    </fieldset>
+
+    <fieldset>
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" name="phone" required th:field="*{personalDetails.phone}">
+    </fieldset>
+
+    <fieldset>
+        <label for="Address">Address:</label>
+        <input type="text" id="Address" name="Address" required th:field="*{personalDetails.address}">
+    </fieldset>
+
+    <fieldset>
+        <label for="city">City:</label>
+        <input type="text" id="city" name="city" required th:field="*{personalDetails.city}">
+    </fieldset>
+
+
+    <fieldset>
+        <label for="province">Province:</label>
+        <input type="text" id="province" name="province" required th:field="*{personalDetails.province}">
+    </fieldset>
+
+    <fieldset>
+        <label for="postalCode">Postal Code:</label>
+        <input type="text" id="postalCode" name="postalCode" required th:field="*{personalDetails.postalCode}">
+    </fieldset>
+
+    <fieldset>
+        <label for="summary">Summary:</label>
+        <textarea id="summary" name="summary" required rows="5"
+                  th:field="*{personalDetails.professionalSummary}"></textarea>
+    </fieldset>
+
+    <hr>
+    <h2>Education</h2>
+
+    <div th:each="education, stat : *{educationList}">
+        <h3> Education <span th:text="${stat.index + 1}"></span></h3>
+
+        <fieldset>
+            <label th:for="'institution_' + ${stat.index}">School Name:</label>
+            <input type="text" th:id="'institution_' + ${stat.index}" name="institution" required
+                   th:field="*{educationList[__${stat.index}__].institution}">
+        </fieldset>
+
+        <fieldset>
+            <label th:for="'degree_' + ${stat.index}">Degree:</label>
+            <input type="text" th:id="'degree_' + ${stat.index}" name="degree" required
+                   th:field="*{educationList[__${stat.index}__].degree}">
+        </fieldset>
+
+        <fieldset>
+            <label th:for="'period_' + ${stat.index}">Start Date:</label>
+            <input type="text" th:id="'period_' + ${stat.index}" name="period" required
+                   th:field="*{educationList[__${stat.index}__].period}">
+        </fieldset>
+
+        <fieldset>
+            <label th:for="'description_' + ${stat.index}">End Date:</label>
+            <textarea th:id="'description_' + ${stat.index}" name="description" required
+                      th:field="*{educationList[__${stat.index}__].description}"></textarea>
+        </fieldset>
+    </div>
+
+    <hr>
+    <h2>Work Experience</h2>
+    <div th:each="experience, stat : *{experienceList}">
+        <h3> Experience <span th:text="${stat.index + 1}"></span></h3>
+
+        <fieldset>
+            <label th:for="'jobTitle_' + ${stat.index}">Company:</label>
+            <input type="text" th:id="'jobTitle_' + ${stat.index}" name="jobTitle" required
+                   th:field="*{experienceList[__${stat.index}__].jobTitle}">
+        </fieldset>
+
+        <fieldset>
+            <label th:for="'company_' + ${stat.index}">Position:</label>
+            <input type="text" th:id="'company_' + ${stat.index}" name="company" required
+                   th:field="*{experienceList[__${stat.index}__].company}">
+        </fieldset>
+
+        <fieldset>
+            <label th:for="'exp-period_' + ${stat.index}">Period:</label>
+            <input type="text" th:id="'exp-period_' + ${stat.index}" name="exp-period" required
+                   th:field="*{experienceList[__${stat.index}__].period}">
+        </fieldset>
+
+        <fieldset>
+            <label th:for="'exp-description_' + ${stat.index}">Description:</label>
+            <textarea th:id="'exp-description_' + ${stat.index}" name="exp-description" required
+                      th:field="*{experienceList[__${stat.index}__].description}"></textarea>
+        </fieldset>
+    </div>
+
+    <hr>
+    <h2>Skills</h2>
+    <div th:each="skill, stat : *{skillList}">
+        <h3> Skill <span th:text="${stat.index + 1}"></span></h3>
+        <fieldset>
+            <label th:for="'skillName_' + ${stat.index}">Skill Name:</label>
+            <input type="text" th:id="'skillName_' + ${stat.index}" name="skillName" required
+                   th:field="*{skillList[__${stat.index}__].name}">
+        </fieldset>
+        <fieldset>
+            <label th:for="'skillLevel_' + ${stat.index}">Skill Level:</label>
+            <input type="text" th:id="'skillLevel_' + ${stat.index}" name="skillLevel" required
+                   th:field="*{skillList[__${stat.index}__].level}">
+        </fieldset>
+        <hr th:if="${!stat.last}"/>
+    </div>
+
+    <button type="submit">Generate / update CV </button>
+</form>
+
+</body>
+</html>
